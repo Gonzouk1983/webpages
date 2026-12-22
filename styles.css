@@ -26,20 +26,6 @@ body {
   min-height: 100vh;
 }
 
-body.light {
-  color-scheme: light;
-  --bg: #f3f0fa;
-  --panel: #fff;
-  --panel2: #f5f1fc;
-  --border: #dfd7ee;
-  --text: #282238;
-  --muted: #706581;
-  --accent: #6940b7;
-  --accent2: #8054db;
-  --shadow: 0 12px 32px #402b6b0b;
-  background: radial-gradient(ellipse at 80% 0,#e5d9ff,transparent 45%),var(--bg);
-}
-
 button,input,select,textarea {
   font: inherit;
   color: inherit;
@@ -356,14 +342,6 @@ svg.icon {
   border-color: var(--accent);
 }
 
-.search-card select {
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  border-radius: 11px;
-  padding: 10px;
-  max-width: 145px;
-}
-
 /* 8. Application and shortcut tiles */
 .apps {
   grid-column: span 8;
@@ -412,10 +390,6 @@ svg.icon {
   background: color-mix(in srgb,var(--tile-color,#b99af8) 17%,transparent);
   color: var(--tile-color,#b99af8);
   flex: none;
-}
-
-.light .tile-icon {
-  color: var(--accent);
 }
 
 .tile-name {
@@ -510,123 +484,7 @@ svg.icon {
   text-decoration: underline;
 }
 
-/* 10. Settings and editing dialogs */
-dialog {
-  border: 1px solid var(--border);
-  border-radius: 21px;
-  padding: 0;
-  width: min(540px,calc(100% - 28px));
-  max-height: 85vh;
-  overflow: auto;
-  color: var(--text);
-  background: var(--panel);
-  box-shadow: 0 25px 100px #0008;
-}
-
-dialog::backdrop {
-  background: #08060dbb;
-  backdrop-filter: blur(5px);
-}
-
-.modal {
-  padding: 24px;
-}
-
-.modal h2 {
-  margin: 0;
-  font-size: 23px;
-}
-
-.modal .heading {
-  margin-bottom: 20px;
-}
-
-.field {
-  display: grid;
-  gap: 6px;
-  margin: 15px 0;
-}
-
-.field label {
-  font-size: 13px;
-  color: var(--muted);
-  font-weight: 600;
-}
-
-.field input,.field select {
-  background: var(--panel2);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 11px;
-  width: 100%;
-  min-width: 0;
-}
-
-.actions {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
-  margin-top: 20px;
-  justify-content: flex-end;
-}
-
-.edit-list {
-  display: grid;
-  gap: 8px;
-}
-
-.edit-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  border: 1px solid var(--border);
-  padding: 9px 12px;
-  border-radius: 10px;
-}
-
-.edit-row span {
-  min-width: 0;
-  overflow-wrap: anywhere;
-}
-
-.edit-row button {
-  font-size: 12px;
-  padding: 6px 9px;
-}
-
-.notice {
-  font-size: 13px;
-  color: var(--muted);
-  margin: 12px 0;
-}
-
-.error {
-  color: #fca5a5;
-  font-size: 13px;
-}
-
-.light .error {
-  color: #a51635;
-}
-
-.results {
-  display: grid;
-  gap: 7px;
-  margin-top: 10px;
-}
-
-.results button {
-  text-align: left;
-}
-
-.empty {
-  color: var(--muted);
-  font-size: 14px;
-  padding: 12px 0;
-}
-
-/* 11. Tablet and mobile layout */
+/* 10. Tablet and mobile layout */
 @media (max-width:900px) {
   .wrap {
     padding: 20px;
@@ -717,11 +575,6 @@ dialog::backdrop {
     width: 50%;
     font-size: 15px;
   }
-  .search-card select {
-    max-width: 110px;
-    font-size: 12px;
-    padding: 9px 5px;
-  }
   .search-card .primary {
     font-size: 13px;
     padding: 10px;
@@ -748,9 +601,6 @@ dialog::backdrop {
     flex-direction: column;
     gap: 4px;
   }
-  .modal {
-    padding: 18px;
-  }
 }
 
 @media (prefers-reduced-motion:reduce) {
@@ -765,3 +615,11 @@ dialog::backdrop {
   font-size: 12px;
 }
 
+
+/* Tiles without a configured URL are non-interactive. */
+.tile:disabled, .quick:disabled {
+  cursor: default;
+  opacity: .62;
+  transform: none;
+  border-color: var(--border);
+}

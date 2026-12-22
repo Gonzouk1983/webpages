@@ -24,9 +24,7 @@
         <span>GONZO<small>HOME</small></span>
       </a>
       <nav class="toolbar" aria-label="Page controls">
-        <button class="icon" id="theme" aria-label="Switch colour theme" title="Switch colour theme"></button>
         <button class="icon" id="full" aria-label="Toggle fullscreen" title="Toggle fullscreen"></button>
-        <button class="icon" id="settings" aria-label="Settings" title="Settings"></button>
       </nav>
     </header>
 
@@ -47,14 +45,13 @@
         <div class="heading">
           <div>
             <h2>Weather</h2>
-            <span class="sub" id="place">Set your location</span>
+            <span class="sub" id="place">Peterborough, UK</span>
           </div>
-          <button id="weatherSetup">Change</button>
         </div>
         <div class="weather-main">
           <div>
             <div class="temp" id="temp">—°</div>
-            <div id="condition" class="muted">Choose a town</div>
+            <div id="condition" class="muted">Loading forecast…</div>
           </div>
           <div class="weather-icon" id="weatherIcon" aria-hidden="true">☁</div>
         </div>
@@ -66,26 +63,20 @@
 
       <!-- Search -->
       <section class="card search-card" aria-label="Web search">
-        <form id="search">
+        <form id="search" action="https://www.google.com/search" method="get">
           <span id="searchIcon"></span>
-          <input type="search" id="query" placeholder="Search the web..." aria-label="Search the web" required>
-          <select id="engine" aria-label="Search engine">
-            <option value="google">Google</option>
-            <option value="duckduckgo">DuckDuckGo</option>
-            <option value="bing">Bing</option>
-          </select>
-          <button class="primary" type="submit">Search</button>
+          <input type="search" id="query" name="q" placeholder="Search Google..." aria-label="Search Google" required>
+          <button class="primary" type="submit">Google Search</button>
         </form>
       </section>
 
-      <!-- Application tiles: generated from config.js and browser preferences -->
+      <!-- Application tiles: generated from config.js -->
       <section class="card apps">
         <div class="heading">
           <div>
             <h2>My applications</h2>
             <span class="sub">Your personal services, in one place</span>
           </div>
-          <button id="editApps">Manage</button>
         </div>
         <div class="tiles" id="apps"></div>
       </section>
@@ -96,7 +87,6 @@
         <section class="card">
           <div class="heading">
             <h2>Quick links</h2>
-            <button id="editLinks">Manage</button>
           </div>
           <div class="links" id="links"></div>
         </section>
@@ -116,13 +106,9 @@
 
     <footer class="footer">
       <span>GONZO Home</span>
-      <span>Personal dashboard · Settings stored on this device</span>
+      <span>Personal dashboard · Notes stored on this device</span>
     </footer>
   </div>
 
-  <!-- Reusable settings dialog; populated by JavaScript -->
-  <dialog id="dialog">
-    <div id="modal" class="modal"></div>
-  </dialog>
 </body>
 </html>

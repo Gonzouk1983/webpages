@@ -3,26 +3,21 @@
 /*
  * EDIT THIS FILE TO CUSTOMISE GONZO HOME.
  *
- * These are the defaults for a new browser or after a homepage reset.
- * Keep IDs unique and stable. Do not publish private addresses or passwords
- * in this file; add private service URLs through the homepage instead.
+ * These values are used on every device. Edit them, then redeploy the site.
+ * Keep IDs unique. All URLs here can be seen by visitors to the hosted site.
+ * Never put credentials, passwords, tokens or secret URLs in this file.
  */
 const CONFIG = {
   name: 'Gonzo',
-  theme: 'dark',        // 'dark' or 'light'
-  engine: 'google',     // 'google', 'duckduckgo' or 'bing'
 
-  // Application tiles. Leave url empty to configure the link in the browser.
+  // Application tiles. Enter full HTTP/HTTPS URLs below. Blank tiles are disabled.
   apps: [
-    { id: 'a0', name: 'Gonzo Remote',         icon: 'monitor',  color: '#bda0ff', url: '' },
-    { id: 'a1', name: 'Jellyfin',             icon: 'play',     color: '#bba7ff', url: '' },
-    { id: 'a2', name: 'Payment Diary',        icon: 'wallet',   color: '#71d8af', url: '' },
-    { id: 'a3', name: 'Football Intelligence',icon: 'trophy',   color: '#f6cf79', url: '' },
-    { id: 'a4', name: 'Cockpit',              icon: 'server',   color: '#72cde9', url: '' },
-    { id: 'a5', name: 'Portainer',            icon: 'box',      color: '#86b4ff', url: '' },
-    { id: 'a6', name: 'Home storage',         icon: 'drive',    color: '#c8a9ff', url: '' },
-    { id: 'a7', name: 'Gonzo Home',           icon: 'house',    color: '#b5a0ff', url: '' },
-    { id: 'a8', name: 'Downloads',            icon: 'download', color: '#f1a8c7', url: '' },
+    { id: 'a0', name: 'Gonzo Remote',         icon: 'monitor',  color: '#bda0ff', url: 'https://gonzo.tail383f82.ts.net' },
+    { id: 'a1', name: 'Jellyfin',             icon: 'play',     color: '#bba7ff', url: 'http://192.168.0.164:8096' },
+    { id: 'a2', name: 'Payment Diary',        icon: 'wallet',   color: '#71d8af', url: 'http://192.168.0.164:8098' },
+    { id: 'a3', name: 'Football Intelligence',icon: 'trophy',   color: '#f6cf79', url: 'https://gfi.gonzouk.uk/' },
+    { id: 'a4', name: 'Cockpit',              icon: 'server',   color: '#72cde9', url: 'https://192.168.0.164:9090' },
+    { id: 'a5', name: 'Portainer',            icon: 'box',      color: '#86b4ff', url: 'https://192.168.0.164:9443' },
   ],
 
   // Everyday bookmarks.
@@ -36,16 +31,11 @@ const CONFIG = {
   ],
 
   notes: '',
-  location: null,       // Choose a weather location in the dashboard.
+  // Peterborough city centre (approximate public coordinates).
+  location: { name: 'Peterborough, UK', latitude: 52.57, longitude: -0.24 },
 };
 
-// Keep this key unchanged to retain existing browser preferences.
+// Keep this key unchanged to retain existing browser notes.
 const STORAGE_KEY = 'gonzo-home-v1';
-
-const SEARCH_ENGINES = {
-  google: 'https://www.google.com/search?q=',
-  duckduckgo: 'https://duckduckgo.com/?q=',
-  bing: 'https://www.bing.com/search?q=',
-};
 
 const WEATHER_REFRESH_MS = 20 * 60 * 1000;

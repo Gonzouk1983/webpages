@@ -1,45 +1,40 @@
-# GONZO Home — organised source
+# GONZO Home — fixed dashboard
 
-No build process, packages, or external libraries are needed.
+A simple static homepage for Cloudflare Pages. No build process required.
 
-## Files
+## Edit the website
 
-- index.html — page structure, labels, card order and branding.
-- styles.css — colours, typography, layout, buttons and mobile rules.
-- config.js — default display name, theme, search engine, apps and bookmarks.
-- icons.js — SVG icon definitions.
-- app.js — clock, search, notes, shortcuts, settings and browser storage.
-- weather.js — weather lookup, town selection and refresh.
+- config.js: all applications, bookmarks, display name and weather location.
+- styles.css: fixed dark theme and responsive layout.
+- index.html: headings, layout, native Google search form.
+- icons.js: application icons.
+- app.js: fixed links, clock, fullscreen and notes.
+- weather.js: Peterborough forecast through Open-Meteo.
 
-## Make changes
+## Links
 
-Open the extracted folder in Visual Studio Code (or your preferred editor).
-Start with config.js. Each application has an ID, name, icon, colour and URL.
-Use unique IDs when adding entries. The available icons are listed in icons.js.
+Edit the url field in config.js for each shortcut. All links are read from that
+file, not from browser settings. No on-page editing menus are included.
+Empty URLs produce disabled tiles. The six application URLs are configured. Cockpit and Portainer use HTTPS on
+the supplied local addresses. Check all service links on your own network.
+To add Home Storage, Gonzo Home or Downloads later, add entries to config.js.
 
-Change theme colours at the top of styles.css. Change visible headings or the
-order of whole cards in index.html.
+Important: URLs in config.js are readable by anybody who can access the site.
+Do not include passwords, tokens or secret URLs. The prefilled local and
+Tailscale addresses do not grant access to those services. Remove any private
+network details you do not wish to disclose before public deployment, or
+protect the deployed homepage with access controls.
 
-Existing preferences are preserved with the same browser storage key. Editing
-defaults in config.js does NOT overwrite stored settings. To apply new defaults
-without resetting personal settings, use Manage to make the relevant change.
-Settings > Reset homepage restores all defaults, but also clears local notes and
-shortcuts, so copy any important information first.
+## Weather and notes
 
-Never add passwords, keys or private service addresses to public source files.
-Set private URLs in the application editor. Those URLs still require your
-normal local network, Tailscale or other secure access.
+Weather automatically uses approximate Peterborough city centre coordinates
+and refreshes every 20 minutes. Google is the only search engine.
+Previously stored notes are retained when deployed to the same origin.
+Old saved theme, app URL and weather preferences are ignored.
 
-## Test and publish
+## Cloudflare Pages
 
-1. Extract the ZIP completely, keeping all the files together.
-2. Double-click index.html to preview it. Browser local-file restrictions can
-   affect storage and network widgets; hosted HTTPS is recommended for testing.
-3. In the Cloudflare dashboard, open your Pages project.
-4. For a Direct Upload project, create a new deployment and upload the ZIP
-   (or its extracted folder). If you are using Git integration instead, commit
-   the files to the repository deploying your site.
-5. Check that the deployment loads and the widgets work.
-
-The ZIP has index.html at its root. No npm install or build command is required.
-Keep the same Cloudflare Pages origin/domain to retain browser preferences.
+Extract this folder for editing, or upload the complete ZIP for a direct-upload
+deployment. Keep all files together with index.html at the root. When updating
+an existing Pages project, deploy to the same project and domain. No build
+command or npm installation is needed.

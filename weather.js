@@ -18,16 +18,7 @@ let weatherSeq = 0;
 
 async function refreshWeather() {
   const sequence = ++weatherSeq;
-  const place = data.location;
-
-  if (!place) {
-    $('place').textContent = 'Set your location';
-    $('temp').textContent = '—°';
-    $('condition').textContent = 'Choose a town';
-    $('weatherIcon').textContent = '☁';
-    $('weatherDetails').textContent = 'Local forecast at a glance.';
-    return;
-  }
+  const place = CONFIG.location;
 
   $('place').textContent = place.name;
   $('temp').textContent = '—°';
@@ -50,7 +41,7 @@ async function refreshWeather() {
     if (!response.ok) throw new Error('Forecast unavailable');
     const { current } = await response.json();
 
-    // Ignore an outdated response if the user has changed location.
+    // Ignore an outdated response if a newer refresh has started.
     if (sequence !== weatherSeq) return;
 
     const [condition, emoji] = weatherDescription(current.weather_code);
@@ -67,82 +58,5 @@ async function refreshWeather() {
   }
 }
 
-// Search for a town and save the selected location in browser preferences.
-function openWeatherSettings() {
-  const modal = openModal('Weather location');
-  const input = field(modal, 'Town or city', data.location?.name?.split(',')[0] || '', 'Example: Peterborough');
-  const results = el('div', 'results');
-  results.setAttribute('aria-live', 'polite');
-
-  let searchId = 0;
-
-  async function findLocation() {
-    const name = input.value.trim();
-
-    if (name.length < 2) {
-      results.textContent = 'Enter a town or city.';
-      return;
-    }
-
-    const id = ++searchId;
-    results.textContent = 'Finding places…';
-
-    try {
-      const params = new URLSearchParams({ name, count: 6, language: 'en', format: 'json' });
-      const response = await fetch('https://geocoding-api.open-meteo.com/v1/search?' + params, {
-        signal: AbortSignal.timeout(12000),
-      });
-
-      if (!response.ok) throw new Error('Location search unavailable');
-      const { results: places = [] } = await response.json();
-
-      if (id !== searchId) return;
-      results.replaceChildren();
-
-      for (const place of places) {
-        const label = [place.name, place.admin1, place.country].filter(Boolean).join(', ');
-        results.append(btn(label, () => {
-          data.location = {
-            name: label,
-            latitude: place.latitude,
-            longitude: place.longitude,
-          };
-          save();
-          refreshWeather();
-          $('dialog').close();
-        }));
-      }
-
-      if (!places.length) results.textContent = 'No matching places found.';
-    } catch {
-      if (id === searchId) results.textContent = 'Could not load places. Please try again.';
-    }
-  }
-
-  function clearLocation() {
-    data.location = null;
-    save();
-    refreshWeather();
-    $('dialog').close();
-  }
-
-  const actions = el('div', 'actions');
-  if (data.location) actions.append(btn('Clear location', clearLocation));
-  actions.append(btn('Find location', findLocation, 'primary'));
-
-  modal.append(actions, results, el('p', 'notice',
-    'Searching uses Open-Meteo. Your chosen location is saved in this browser.'));
-
-  input.addEventListener('keydown', event => {
-    if (event.key === 'Enter') {
-      event.preventDefault();
-      findLocation();
-    }
-  });
-
-  input.focus();
-}
-
-$('weatherSetup').onclick = openWeatherSettings;
 refreshWeather();
 setInterval(refreshWeather, WEATHER_REFRESH_MS);
